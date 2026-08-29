@@ -1,5 +1,5 @@
 ---
-membre: Makarévich
+membre: Makarevitch
 date: 2026-08-29
 source: https://x.com/natmakar/status/…
 titre:

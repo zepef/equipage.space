@@ -31,7 +31,7 @@ Un fichier = un texte, dans `textes/`, nommé `AAAA-MM-JJ-membre-mot-cle.md`. Co
 
 ```
 ---
-membre: Makarévich
+membre: Makarevitch
 date: 2026-08-29
 source: https://x.com/natmakar/status/…   (facultatif)
 titre:                                    (facultatif)
