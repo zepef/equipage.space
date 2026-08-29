@@ -16,6 +16,10 @@ src/
 build.mjs            assemble dist/ (zéro dépendance)
 serve.mjs            aperçu local avec URL propres
 tools/og.html        source de l’image de partage (og.png)
+tools/shots.sh       captures QA (Chromium headless) + rendu de og.png
+tools/smoke.sh       smoke test HTTP des URL (prod par défaut)
+tools/vc.sh          vercel CLI avec jeton local + équipe
+tools/api.sh         appel REST Vercel authentifié
 vercel.json          URL propres, ?lang=en → /en, en-têtes
 ```
 
@@ -24,20 +28,18 @@ Pages : `/`, `/equipage`, `/projet`, `/bord`, `/journal`, `/colophon`, et les m�
 ## Commandes
 
 ```
-node build.mjs        # → dist/
-npm run preview       # build + http://localhost:4321
-```
-
-Régénérer `og.png` (Chromium headless) :
-
-```
-chromium --headless --screenshot=src/static/og.png --window-size=1200,630 --hide-scrollbars tools/og.html
+node build.mjs                 # → dist/
+npm run preview                # build + http://localhost:4321
+tools/shots.sh /tmp/shots      # captures + og.png (aperçu local par défaut)
+tools/smoke.sh                 # 26 contrôles HTTP sur https://equipage.space
 ```
 
 ## Déploiement
 
-Projet Vercel `equipage-space` (équipe `ai-team-2024`), domaine `equipage.space`.
-`vercel --prod` depuis la racine. Le build (`node build.mjs`) tourne chez Vercel.
+- Projet Vercel `equipage-space` (équipe `ai-team-2024`), connecté au dépôt GitHub `zepef/equipage.space` :
+  un push sur `main` déploie la production, les autres branches donnent un aperçu.
+- Domaines : `equipage.space` (enregistré chez Vercel, expire 29/08/2027) ; `www` redirige vers l’apex (308).
+- Déploiement manuel : `tools/vc.sh deploy --prod`. Le build (`node build.mjs`) tourne chez Vercel.
 
 ## Maquette : ce qui n’est pas branché
 
