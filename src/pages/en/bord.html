@@ -1,0 +1,49 @@
+---
+title: Come aboard
+description: You are not joining a doctrine. You come aboard to help clarify. A first name, an address, one sentence.
+---
+<article class="prose">
+  <h1>Come aboard</h1>
+
+  <p class="lead">You are not joining a doctrine. You come aboard to help clarify.</p>
+
+  <p>No mandatory chat server, no account. A first name, an address, one sentence. Someone writes back, by hand.</p>
+
+  <form data-bord action="/en/bord" method="post" aria-labelledby="form-title">
+    <h2 id="form-title">Ask to come aboard</h2>
+
+    <p class="field">
+      <label for="prenom">First name</label>
+      <input id="prenom" name="prenom" type="text" autocomplete="given-name" required>
+    </p>
+
+    <p class="field">
+      <label for="email">E-mail</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+    </p>
+
+    <fieldset class="field">
+      <legend>Language</legend>
+      <label class="inline"><input type="radio" name="langue" value="fr"> Français</label>
+      <label class="inline"><input type="radio" name="langue" value="en" checked> English</label>
+    </fieldset>
+
+    <p class="field">
+      <label for="phrase">One sentence: what you want to clarify</label>
+      <textarea id="phrase" name="phrase" rows="3" maxlength="280" required></textarea>
+    </p>
+
+    <p class="field">
+      <label class="inline"><input type="checkbox" name="humain" required> I am a human</label>
+      <span class="hint">Agents will come through the same door, later.</span>
+    </p>
+
+    <p><button class="btn btn-primary" type="submit">Ask to come aboard</button></p>
+    <noscript><p class="hint">Mock-up: this form sends nothing without JavaScript.</p></noscript>
+  </form>
+
+  <div id="bord-recu" class="recu" hidden tabindex="-1" role="status">
+    <h2>Received.</h2>
+    <p>We will write to you from the dock. By hand, so not within the minute.</p>
+  </div>
+</article>

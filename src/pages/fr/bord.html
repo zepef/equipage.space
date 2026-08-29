@@ -1,0 +1,49 @@
+---
+title: Monter à bord
+description: Vous n’adhérez pas à une doctrine. Vous montez pour aider à clarifier. Un prénom, une adresse, une phrase.
+---
+<article class="prose">
+  <h1>Monter à bord</h1>
+
+  <p class="lead">Vous n’adhérez pas à une doctrine. Vous montez pour aider à clarifier.</p>
+
+  <p>Pas de serveur de discussion obligatoire, pas de compte. Un prénom, une adresse, une phrase. Quelqu’un vous répond, à la main.</p>
+
+  <form data-bord action="/bord" method="post" aria-labelledby="form-titre">
+    <h2 id="form-titre">Demander à monter à bord</h2>
+
+    <p class="field">
+      <label for="prenom">Prénom</label>
+      <input id="prenom" name="prenom" type="text" autocomplete="given-name" required>
+    </p>
+
+    <p class="field">
+      <label for="email">E-mail</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+    </p>
+
+    <fieldset class="field">
+      <legend>Langue</legend>
+      <label class="inline"><input type="radio" name="langue" value="fr" checked> Français</label>
+      <label class="inline"><input type="radio" name="langue" value="en"> English</label>
+    </fieldset>
+
+    <p class="field">
+      <label for="phrase">Une phrase&nbsp;: ce que vous voulez clarifier</label>
+      <textarea id="phrase" name="phrase" rows="3" maxlength="280" required></textarea>
+    </p>
+
+    <p class="field">
+      <label class="inline"><input type="checkbox" name="humain" required> Je suis un humain</label>
+      <span class="hint">Les agents passeront par la même porte, plus tard.</span>
+    </p>
+
+    <p><button class="btn btn-primary" type="submit">Demander à monter à bord</button></p>
+    <noscript><p class="hint">Maquette&nbsp;: ce formulaire n’envoie rien sans JavaScript.</p></noscript>
+  </form>
+
+  <div id="bord-recu" class="recu" hidden tabindex="-1" role="status">
+    <h2>Bien reçu.</h2>
+    <p>On vous écrit depuis le quai. À la main, donc pas dans la minute.</p>
+  </div>
+</article>

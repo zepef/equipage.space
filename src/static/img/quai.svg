@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 640">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7f2e8"/>
+      <stop offset="1" stop-color="#dfe5ea"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#93a6ba"/>
+      <stop offset="1" stop-color="#4f6a87"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6d5b4a"/>
+      <stop offset="1" stop-color="#4a3c30"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ciel avant l'aube -->
+  <rect width="1600" height="640" fill="url(#sky)"/>
+  <circle cx="1180" cy="332" r="46" fill="#f3e6c9" opacity=".95"/>
+
+  <!-- mer -->
+  <rect y="356" width="1600" height="200" fill="url(#sea)"/>
+  <g stroke="#f7f2e8" stroke-width="2" stroke-linecap="round" opacity=".45">
+    <path d="M1120 372h120M1140 388h70M1100 404h150M1150 420h60M1090 438h140M1130 456h80"/>
+  </g>
+  <g stroke="#1e3a5f" stroke-width="1.5" stroke-linecap="round" opacity=".28">
+    <path d="M60 400h220M340 420h160M600 396h260M900 430h120M1300 410h180M200 470h300M700 480h200M1350 470h140M40 520h200M500 525h300M1000 515h380"/>
+  </g>
+
+  <!-- voilier au loin -->
+  <g fill="#1e3a5f" transform="translate(880 356)">
+    <path d="M-34 0h68l-8 10h-52z"/>
+    <path d="M-2-62v60h-26z"/>
+    <path d="M4-52v50h22z"/>
+    <rect x="-1" y="-64" width="2" height="64"/>
+  </g>
+
+  <!-- quai : planches, bord -->
+  <rect y="540" width="1600" height="100" fill="url(#wood)"/>
+  <g stroke="#2e2620" stroke-width="2" opacity=".7">
+    <path d="M0 556h1600M0 582h1600M0 608h1600M0 634h1600"/>
+  </g>
+  <g stroke="#2e2620" stroke-width="2" opacity=".35">
+    <path d="M220 540v100M690 540v100M1210 540v100M450 556v26M980 582v26M1440 608v26"/>
+  </g>
+  <rect y="536" width="1600" height="8" fill="#2e2620" opacity=".8"/>
+
+  <!-- bitte d'amarrage et amarre vers un bord hors cadre -->
+  <g transform="translate(300 0)">
+    <rect x="-16" y="484" width="32" height="60" rx="4" fill="#2a2622"/>
+    <ellipse cx="0" cy="484" rx="22" ry="8" fill="#3a3531"/>
+    <ellipse cx="0" cy="482" rx="22" ry="7" fill="#1b1916"/>
+  </g>
+  <path d="M318 488C500 540 700 540 950 505S1350 430 1600 400" fill="none" stroke="#c9bfa9" stroke-width="5" stroke-linecap="round"/>
+  <path d="M318 488C500 540 700 540 950 505S1350 430 1600 400" fill="none" stroke="#7a6f5c" stroke-width="1.5" stroke-dasharray="6 8" opacity=".6"/>
+</svg>

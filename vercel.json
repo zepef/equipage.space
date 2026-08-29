@@ -1,0 +1,28 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "node build.mjs",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/", "has": [{ "type": "query", "key": "lang", "value": "en" }], "destination": "/en", "permanent": false },
+    { "source": "/:page(equipage|projet|bord|journal|colophon)", "has": [{ "type": "query", "key": "lang", "value": "en" }], "destination": "/en/:page", "permanent": false },
+    { "source": "/en", "has": [{ "type": "query", "key": "lang", "value": "fr" }], "destination": "/", "permanent": false },
+    { "source": "/en/:page(equipage|projet|bord|journal|colophon)", "has": [{ "type": "query", "key": "lang", "value": "fr" }], "destination": "/:page", "permanent": false }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+      ]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    }
+  ]
+}
