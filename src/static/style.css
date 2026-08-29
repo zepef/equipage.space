@@ -134,6 +134,19 @@ img { max-width: 100%; height: auto; display: block; }
   max-width: 36ch; margin: 0 auto;
 }
 .hero .lines span { display: block; }
+.bloc-titre { font-family: var(--serif); font-size: 1.15rem; margin: 0 0 0.5rem; }
+.bloc-titre .muted { font-family: var(--sans); font-size: 0.85rem; letter-spacing: 0.04em; white-space: nowrap; }
+.principe {
+  max-width: 44ch; margin: 3rem auto 0; padding-top: 1.75rem;
+  border-top: 1px solid var(--line); font-size: 1rem; line-height: 1.5;
+}
+.principe-texte { margin: 0; }
+.principe-texte span { display: block; }
+.premiers { max-width: 44ch; margin: 2.5rem auto 0; }
+.premiers-noms { font-family: var(--serif); font-size: 1.25rem; margin: 0 0 0.5rem; white-space: nowrap; }
+.premiers-note { color: var(--ink-2); font-size: 0.95rem; margin: 0 0 0.5rem; }
+.premiers-liens { color: var(--ink-2); font-size: 0.85rem; margin: 0; }
+.premiers-liens a { color: inherit; }
 .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1rem; margin: 2.75rem 0 0; }
 .btn {
   display: inline-block; padding: 0.7rem 1.4rem;
