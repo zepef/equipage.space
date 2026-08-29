@@ -12,8 +12,10 @@
       { "slug": "equipage", "label": "L’équipage" },
       { "slug": "projet", "label": "Le projet" },
       { "slug": "bord", "label": "Monter à bord" },
-      { "slug": "journal", "label": "Journal" }
-    ]
+      { "slug": "journal", "label": "Journal" },
+      { "slug": "textes", "label": "Textes" }
+    ],
+    "textes": { "source": "source", "vide": "Aucun texte pour l’instant. Le quai est ouvert." }
   },
   "en": {
     "og_locale": "en_GB",
@@ -25,7 +27,9 @@
       { "slug": "equipage", "label": "The crew" },
       { "slug": "projet", "label": "The project" },
       { "slug": "bord", "label": "Come aboard" },
-      { "slug": "journal", "label": "Logbook" }
-    ]
+      { "slug": "journal", "label": "Logbook" },
+      { "slug": "textes", "label": "Texts" }
+    ],
+    "textes": { "source": "source", "vide": "No text yet. The dock is open." }
   }
 }

@@ -22,6 +22,8 @@ shot projet-mobile 390,1600 "$BASE/projet"
 shot bord-mobile 390,1600 "$BASE/bord"
 shot journal-en-desktop 1440,1100 "$BASE/en/journal"
 shot colophon-en-mobile 390,900 "$BASE/en/colophon"
+shot textes-desktop 1440,1000 "$BASE/textes"
+shot textes-en-mobile 390,1200 "$BASE/en/textes"
 
 "$CH" --headless=new --no-sandbox --disable-gpu --hide-scrollbars \
   --window-size=1200,630 --screenshot=src/static/og.png tools/og.html >/dev/null 2>&1

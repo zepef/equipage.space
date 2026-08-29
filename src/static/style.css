@@ -191,6 +191,13 @@ img { max-width: 100%; height: auto; display: block; }
 .note { border-top: 1px solid var(--line); padding: 1.5rem 0 0.5rem; }
 .note time { display: block; color: var(--ink-2); font-size: 0.9rem; letter-spacing: 0.02em; margin-bottom: 0.35rem; }
 .note h2 { font-size: 1.35rem; margin: 0 0 0.6rem; }
+.texte { border-top: 1px solid var(--line); padding: 1.5rem 0 0.75rem; }
+.texte-meta { color: var(--ink-2); font-size: 0.9rem; margin: 0 0 0.75rem; }
+.texte-membre { font-family: var(--serif); font-size: 1.1rem; color: var(--ink); }
+.texte h2 { font-size: 1.3rem; margin: 0 0 0.6rem; }
+.texte-corps { padding-left: 1rem; border-left: 2px solid var(--paper-2); }
+.texte-corps p:last-child { margin-bottom: 0; }
+.texte-corps a { overflow-wrap: anywhere; }
 .discreet { color: var(--ink-2); font-size: 0.9rem; margin-top: 3rem; }
 .discreet a { color: inherit; }
 

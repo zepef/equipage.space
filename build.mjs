@@ -15,7 +15,7 @@ const LANGS = ["fr", "en"];
 const prefix = { fr: "", en: "/en" };
 const url = (lang, slug) => (slug === "index" ? prefix[lang] || "/" : `${prefix[lang]}/${slug}`);
 
-function parsePage(raw, file) {
+function parsePageWith(raw, file, required) {
   const m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
   if (!m) throw new Error(`${file} : front matter manquant`);
   const meta = {};
@@ -23,9 +23,10 @@ function parsePage(raw, file) {
     const i = line.indexOf(":");
     if (i > 0) meta[line.slice(0, i).trim()] = line.slice(i + 1).trim();
   }
-  for (const k of ["title", "description"]) if (!meta[k]) throw new Error(`${file} : « ${k} » manquant`);
+  for (const k of required) if (!meta[k]) throw new Error(`${file} : « ${k} » manquant`);
   return { meta, body: m[2].trim() };
 }
+const parsePage = (raw, file) => parsePageWith(raw, file, ["title", "description"]);
 
 function render(tpl, vars) {
   return tpl.replace(/\{\{(\w+)\}\}/g, (_, k) => {
@@ -34,10 +35,52 @@ function render(tpl, vars) {
   });
 }
 
+// --- textes des membres : textes/*.md (front matter membre/date/source/titre/langue + corps tel quel)
+const escapeHtml = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+function renderCorps(md) {
+  return md
+    .trim()
+    .split(/\n\s*\n/)
+    .map((p) => {
+      let h = escapeHtml(p.trim()).replace(/(https?:\/\/[^\s<]*[^\s<.,;:!?)»])/g, '<a href="$1">$1</a>');
+      return `<p>${h.replace(/\n/g, "<br>")}</p>`;
+    })
+    .join("\n");
+}
+function loadTextes() {
+  const dir = join(root, "textes");
+  const out = [];
+  for (const file of readdirSync(dir).filter((f) => f.endsWith(".md") && !f.startsWith("_"))) {
+    const { meta, body } = parsePageWith(readFileSync(join(dir, file), "utf8"), file, ["membre", "date"]);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(meta.date)) throw new Error(`${file} : date attendue AAAA-MM-JJ`);
+    out.push({ id: file.replace(/\.md$/, ""), ...meta, body });
+  }
+  return out.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.id < b.id ? 1 : -1));
+}
+function renderTextes(textes, lang) {
+  const t = site[lang].textes;
+  if (!textes.length) return `<p class="muted">${t.vide}</p>`;
+  const fmt = new Intl.DateTimeFormat(lang === "fr" ? "fr-FR" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  return textes
+    .map((x) => {
+      const date = fmt.format(new Date(x.date + "T00:00:00Z"));
+      const source = x.source ? ` · <a href="${escapeHtml(x.source)}">${t.source}</a>` : "";
+      const titre = x.titre ? `<h2>${escapeHtml(x.titre)}</h2>` : "";
+      const langAttr = x.langue ? ` lang="${escapeHtml(x.langue)}"` : "";
+      return (
+        `<section class="texte" id="${escapeHtml(x.id)}">\n` +
+        `  <p class="texte-meta"><span class="texte-membre">${escapeHtml(x.membre)}</span> · <time datetime="${x.date}">${date}</time>${source}</p>\n` +
+        `  ${titre}\n  <div class="texte-corps"${langAttr}>\n${renderCorps(x.body)}\n  </div>\n</section>`
+      );
+    })
+    .join("\n");
+}
+
 rmSync(dist, { recursive: true, force: true });
 mkdirSync(dist, { recursive: true });
 cpSync(join(src, "static"), dist, { recursive: true });
 
+const textes = loadTextes();
 const pages = [];
 for (const lang of LANGS) {
   const dir = join(src, "pages", lang);
@@ -72,7 +115,7 @@ for (const lang of LANGS) {
       colophon: url(lang, "colophon"),
       colophon_label: t.colophon,
       body_class: slug === "index" ? "home" : "page",
-      content: body,
+      content: render(body, { textes: renderTextes(textes, lang) }),
     });
     const out = join(dist, prefix[lang].replace(/^\//, ""), `${slug}.html`);
     mkdirSync(dirname(out), { recursive: true });
@@ -95,4 +138,4 @@ const sitemap =
 writeFileSync(join(dist, "sitemap.xml"), sitemap);
 writeFileSync(join(dist, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${site.origin}/sitemap.xml\n`);
 
-console.log(`${pages.length} pages → dist/`);
+console.log(`${pages.length} pages, ${textes.length} texte(s) → dist/`);

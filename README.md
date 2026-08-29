@@ -23,7 +23,25 @@ tools/api.sh         appel REST Vercel authentifié
 vercel.json          URL propres, ?lang=en → /en, en-têtes
 ```
 
-Pages : `/`, `/equipage`, `/projet`, `/bord`, `/journal`, `/colophon`, et les mêmes sous `/en/`.
+Pages : `/`, `/equipage`, `/projet`, `/bord`, `/journal`, `/textes`, `/colophon`, et les mêmes sous `/en/`.
+
+## Coller un texte de membre
+
+Un fichier = un texte, dans `textes/`, nommé `AAAA-MM-JJ-membre-mot-cle.md`. Copier `textes/_modele.md` :
+
+```
+---
+membre: Makarévich
+date: 2026-08-29
+source: https://x.com/natmakar/status/…   (facultatif)
+titre:                                    (facultatif)
+langue: fr                                (fr ou en, facultatif)
+---
+Le texte tel quel. Un paragraphe par bloc séparé d’une ligne vide ; les URL deviennent des liens.
+```
+
+Le build le publie sur `/textes` et `/en/textes` (du plus récent au plus ancien), sans rien résumer ni corriger.
+Les fichiers commençant par `_` sont ignorés. L’alimentation automatique, plus tard, écrira dans le même dossier.
 
 ## Commandes
 

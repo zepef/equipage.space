@@ -11,7 +11,7 @@ check() { # url code_attendu [redirection_attendue]
     echo "FAIL $code $1 ${loc:+→ $loc} (attendu $2 ${3:-})"; fail=1
   fi
 }
-for p in / /equipage /projet /bord /journal /colophon /en /en/equipage /en/projet /en/bord /en/journal /en/colophon \
+for p in / /equipage /projet /bord /journal /textes /colophon /en /en/equipage /en/projet /en/bord /en/journal /en/textes /en/colophon \
          /og.png /sitemap.xml /robots.txt /favicon.svg /style.css /site.js /img/quai.svg /fonts/fraunces-latin.woff2; do
   check "$p" 200
 done
